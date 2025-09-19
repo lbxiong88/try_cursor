@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
+import { ANIMATION_DURATIONS } from '@/constants/animation';
 
 export function ThemeToggle() {
   const [isDark, setIsDark] = useState(false);
@@ -40,11 +41,11 @@ export function ThemeToggle() {
       whileTap={{ scale: 0.95 }}
       initial={{ opacity: 0, rotate: -180 }}
       animate={{ opacity: 1, rotate: 0 }}
-      transition={{ duration: 0.5 }}
+      transition={{ duration: ANIMATION_DURATIONS.THEME_TOGGLE }}
     >
       <motion.div
         animate={{ rotate: isDark ? 180 : 0 }}
-        transition={{ duration: 0.3 }}
+        transition={{ duration: ANIMATION_DURATIONS.QUICK }}
       >
         {isDark ? (
           <svg className="w-6 h-6 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">

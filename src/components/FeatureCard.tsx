@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'framer-motion';
+import { ANIMATION_DURATIONS } from '@/constants/animation';
 
 interface FeatureCardProps {
   title: string;
@@ -19,7 +20,7 @@ export function FeatureCard({ title, description, highlight, delay }: FeatureCar
       }`}
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay, duration: 0.6 }}
+      transition={{ delay, duration: ANIMATION_DURATIONS.DEFAULT }}
       whileHover={{ scale: 1.02 }}
     >
       <h3 className="text-xl font-bold mb-3">{title}</h3>

@@ -6,6 +6,8 @@ import { FeatureCard } from '@/components/FeatureCard';
 import { ContactForm } from '@/components/ContactForm';
 import { CounterDemo } from '@/components/CounterDemo';
 import { ThemeToggle } from '@/components/ThemeToggle';
+import { ErrorBoundary } from '@/components/ErrorBoundary';
+import { ANIMATION_DELAYS } from '@/constants/animation';
 
 export default function Home() {
   const [mounted, setMounted] = useState(false);
@@ -14,9 +16,7 @@ export default function Home() {
     setMounted(true);
   }, []);
 
-  if (!mounted) {
-    return null; // 避免服务端渲染不匹配
-  }
+  // No longer blocking entire component render for hydration
 
   const features = [
     {
@@ -42,14 +42,15 @@ export default function Home() {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 transition-colors duration-300">
+    <ErrorBoundary>
+      <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100 dark:from-gray-900 dark:to-gray-800 transition-colors duration-300">
       <div className="container mx-auto px-4 py-8">
         {/* 头部区域 */}
         <Header />
         
         {/* 主题切换按钮 */}
-        <div className="fixed top-4 right-4 z-50">
-          <ThemeToggle />
+        <div className="fixed top-4 right-4 z-50" suppressHydrationWarning={true}>
+          {mounted && <ThemeToggle />}
         </div>
 
         {/* 主要内容区域 */}
@@ -76,7 +77,7 @@ export default function Home() {
                   title={feature.title}
                   description={feature.description}
                   highlight={feature.highlight}
-                  delay={index * 0.1}
+                  delay={index * ANIMATION_DELAYS.FEATURE_CARD_BASE}
                 />
               ))}
             </div>
@@ -110,5 +111,6 @@ export default function Home() {
         </footer>
       </div>
     </div>
+    </ErrorBoundary>
   );
 }
